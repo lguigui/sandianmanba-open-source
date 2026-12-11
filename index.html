@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="tech">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,23 +36,45 @@ article p{color:var(--muted);margin:0 0 20px;flex:1}
 a{color:#244e36;text-underline-offset:.2em}
 .download{padding:6px 12px;border-radius:7px;background:var(--lime);font-weight:700;text-decoration:none}
 footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:.875rem}
+
+.nav-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 14px}
+.nav-tools select{font:inherit;font-size:.85rem;color:inherit;background:var(--dark);border:1px solid #718076;border-radius:6px;padding:4px 8px}
+header{position:relative;overflow:hidden;isolation:isolate}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 75% 30%,var(--glow,#5a7132),transparent 58%),repeating-linear-gradient(90deg,transparent 0 46px,#ffffff14 47px 48px),repeating-linear-gradient(0deg,transparent 0 46px,#ffffff14 47px 48px);background-size:auto,96px 96px,96px 96px;animation:grid-drift 16s linear infinite}
+@keyframes grid-drift{to{background-position:0 0,96px 0,0 96px}}
+article{transition:transform .18s,border-color .18s}
+article:focus-within,article:hover{transform:translateY(-3px);border-color:var(--accent,#597500)}
+[data-theme=tech],[data-theme=purple]{color-scheme:dark;--ink:#eeefff;--muted:#b5bbd6;--paper:#0e1426;--line:#354368;--dark:#151e37;--lime:#a4f6ff;--glow:#25499b;--accent:#70e1ff;--card:#18223c}
+[data-theme=purple]{--paper:#171126;--dark:#211736;--line:#513e6c;--lime:#edb8fd;--glow:#713cab;--accent:#edb8fd;--card:#291d3e}
+[data-theme=tech] :is(article,input),[data-theme=purple] :is(article,input){background:var(--card)}
+[data-theme=tech] :is(a,.type),[data-theme=purple] :is(a,.type){color:var(--lime)}
+[data-theme=tech] .download,[data-theme=purple] .download{color:#141b30}
+button[aria-pressed=true]{background:var(--lime);color:#18221a}
+@media(max-width:540px){nav{align-items:flex-start}.controls input{width:100%}}
+@media(prefers-reduced-motion:reduce){header::before{animation:none}article{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<nav aria-label="站点"><span class="brand">三点曼巴</span><a href="https://github.com/lguigui/sandianmanba-open-source">GitHub 仓库 ↗</a></nav>
+<nav aria-label="站点"><span class="brand">三点曼巴</span><div class="nav-tools"><label for="theme">配色</label><select id="theme"><option value="tech">深蓝电光</option><option value="light">浅纸墨绿</option><option value="purple">暗紫荧光</option></select><a href="https://github.com/lguigui/sandianmanba-open-source">GitHub 仓库 ↗</a></div></nav>
 <div class="hero"><h1>开源收藏</h1><p>找得到用途，查得到出处，下得到原件。</p></div>
 </div></header>
 <main class="wrap">
 <div class="controls">
-<div class="filters" role="group" aria-label="按用途筛选"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="interview" aria-pressed="false">需求澄清</button><button type="button" data-filter="workflow" aria-pressed="false">工作流</button></div>
+<div class="filters" role="group" aria-label="按用途筛选"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="interview" aria-pressed="false">需求澄清</button><button type="button" data-filter="workflow" aria-pressed="false">工作流</button><button type="button" data-filter="video" aria-pressed="false">视频制作</button><button type="button" data-filter="design" aria-pressed="false">版面与配色</button><button type="button" data-filter="karpathy" aria-pressed="false">Karpathy</button></div>
 <input type="search" id="search" aria-label="搜索收藏" placeholder="搜名称、用途或作者">
 </div>
-<p id="count" aria-live="polite">3 项收藏</p>
+<p id="count" aria-live="polite">9 项收藏</p>
 <div class="grid">
 <article data-category="interview"><div class="type">需求澄清</div><h2>Grill Me</h2><p>把模糊需求拆成一轮轮可回答的问题，适合在动手前定清范围和验收标准。依赖 Grilling。</p><div class="meta">Matt Pocock · MIT · <code>26fa27a</code></div><div class="actions"><a class="download" href="skills/grill-me/SKILL.md" download="grill-me-SKILL.md">下载原件</a><a href="https://github.com/mattpocock/skills/blob/26fa27ad68141638ee4bc87a99b37dbca79a13da/skills/productivity/grill-me/SKILL.md">上游源码 ↗</a></div></article>
 <article data-category="interview"><div class="type">需求澄清</div><h2>Grilling</h2><p>按决策之间的依赖分轮追问。每个问题给出推荐答案，便于快速拍板。</p><div class="meta">Matt Pocock · MIT · <code>26fa27a</code></div><div class="actions"><a class="download" href="skills/grilling/SKILL.md" download="grilling-SKILL.md">下载原件</a><a href="https://github.com/mattpocock/skills/blob/26fa27ad68141638ee4bc87a99b37dbca79a13da/skills/productivity/grilling/SKILL.md">上游源码 ↗</a></div></article>
 <article data-category="workflow"><div class="type">工作流 · 上游开发中</div><h2>Loop Me</h2><p>把重复工作整理成流程规格，写清触发条件、交付物和需要你确认的环节。依赖 Grilling。</p><div class="meta">Matt Pocock · MIT · <code>26fa27a</code></div><div class="actions"><a class="download" href="skills/loop-me/SKILL.md" download="loop-me-SKILL.md">下载原件</a><a href="https://github.com/mattpocock/skills/blob/26fa27ad68141638ee4bc87a99b37dbca79a13da/skills/in-progress/loop-me/SKILL.md">上游源码 ↗</a></div></article>
+<article data-category="video"><div class="type">视频制作</div><h2>Motion Canvas</h2><p>用 TypeScript 编排操作步骤卡、镜头和流程动效。</p><div class="meta">motion-canvas · <a href="https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/LICENSE">MIT</a> · <code>7b91435c</code></div><div class="actions"><a class="download" href="https://codeload.github.com/motion-canvas/motion-canvas/zip/7b91435c301d530351dcf5ebb91dd139c002e405">下载源码 ZIP</a><a href="https://github.com/motion-canvas/motion-canvas/tree/7b91435c301d530351dcf5ebb91dd139c002e405">上游源码 ↗</a></div></article>
+<article data-category="video"><div class="type">视频制作</div><h2>Whisper</h2><p>从旁白音频生成转写和带时间轴的字幕，适合录屏初剪。</p><div class="meta">openai · <a href="https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE">MIT</a> · <code>86098128</code></div><div class="actions"><a class="download" href="https://codeload.github.com/openai/whisper/zip/86098128c0b4f24f0e2aa2994de830614b474227">下载源码 ZIP</a><a href="https://github.com/openai/whisper/tree/86098128c0b4f24f0e2aa2994de830614b474227">上游源码 ↗</a></div></article>
+<article data-category="design"><div class="type">版面与配色</div><h2>Open Props</h2><p>用 CSS 设计变量统一色板、字号、间距、阴影和动效。</p><div class="meta">argyleink · <a href="https://github.com/argyleink/open-props/blob/f39ab7c377a0e047f930982e3611bbc95254a260/LICENSE">MIT</a> · <code>f39ab7c3</code></div><div class="actions"><a class="download" href="https://codeload.github.com/argyleink/open-props/zip/f39ab7c377a0e047f930982e3611bbc95254a260">下载源码 ZIP</a><a href="https://github.com/argyleink/open-props/tree/f39ab7c377a0e047f930982e3611bbc95254a260">上游源码 ↗</a></div></article>
+<article data-category="design"><div class="type">版面与配色</div><h2>shadcn/ui</h2><p>参考可组合的卡片、导航、对话框和深浅色界面组件。</p><div class="meta">shadcn-ui · <a href="https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/LICENSE.md">MIT</a> · <code>c666d3cf</code></div><div class="actions"><a class="download" href="https://codeload.github.com/shadcn-ui/ui/zip/c666d3cf934de461faf5ebfb24717cf06ab3bbd5">下载源码 ZIP</a><a href="https://github.com/shadcn-ui/ui/tree/c666d3cf934de461faf5ebfb24717cf06ab3bbd5">上游源码 ↗</a></div></article>
+<article data-category="karpathy"><div class="type">Karpathy 项目</div><h2>micrograd</h2><p>从最小自动微分引擎入手，理解梯度与反向传播。</p><div class="meta">karpathy · <a href="https://github.com/karpathy/micrograd/blob/7bc720e951fe422b8f8814aa5aa1b64121d26b4c/LICENSE">MIT</a> · <code>7bc720e9</code></div><div class="actions"><a class="download" href="https://codeload.github.com/karpathy/micrograd/zip/7bc720e951fe422b8f8814aa5aa1b64121d26b4c">下载源码 ZIP</a><a href="https://github.com/karpathy/micrograd/tree/7bc720e951fe422b8f8814aa5aa1b64121d26b4c">上游源码 ↗</a></div></article>
+<article data-category="karpathy"><div class="type">Karpathy 项目</div><h2>nanoGPT</h2><p>阅读小型 GPT 的训练和推理实现，理解语言模型如何从数据学起。</p><div class="meta">karpathy · <a href="https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/LICENSE">MIT</a> · <code>3adf61e1</code></div><div class="actions"><a class="download" href="https://codeload.github.com/karpathy/nanoGPT/zip/3adf61e154c3fe3fca428ad6bc3818b27a3b8291">下载源码 ZIP</a><a href="https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc3818b27a3b8291">上游源码 ↗</a></div></article>
 </div>
 </main>
 <footer class="wrap">首批收藏来自 <a href="https://github.com/mattpocock/skills/tree/26fa27ad68141638ee4bc87a99b37dbca79a13da">mattpocock/skills</a> · <a href="skills/LICENSE.txt">MIT 许可证</a></footer>
@@ -61,6 +83,17 @@ const search = document.querySelector('#search');
 const buttons = [...document.querySelectorAll('[data-filter]')];
 const cards = [...document.querySelectorAll('[data-category]')];
 const count = document.querySelector('#count');
+const theme = document.querySelector('#theme');
+const palettes = ['tech', 'light', 'purple'];
+try {
+  const savedTheme = localStorage.getItem('collection-theme');
+  if (palettes.includes(savedTheme)) theme.value = savedTheme;
+} catch {}
+document.documentElement.dataset.theme = theme.value;
+theme.addEventListener('change', () => {
+  document.documentElement.dataset.theme = theme.value;
+  try { localStorage.setItem('collection-theme', theme.value); } catch {}
+});
 let category = 'all';
 function updateCollection() {
   const query = search.value.trim().toLowerCase();
